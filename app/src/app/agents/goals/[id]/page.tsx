@@ -1,0 +1,4 @@
+import AuthenticatedShell from "@/components/layout/AuthenticatedShell";
+import AgentNetworkNav from "@/components/agents/AgentNetworkNav";
+import AgentGoalDetail from "@/components/agents/AgentGoalDetail";
+export default async function AgentGoalPage({params}:{params:Promise<{id:string}>}){const {id}=await params;return <AuthenticatedShell><main className="mx-auto w-full max-w-7xl space-y-6 px-4 py-8 sm:px-6 lg:px-8"><div><p className="text-xs font-bold uppercase tracking-[.18em] text-emerald-400">Jasnyx Agent Network</p><h1 className="mt-2 text-3xl font-bold">Goal workspace</h1><p className="mt-2 text-sm text-[var(--tl-muted)]">Discover agents, select the right runtime and track work against this goal.</p></div><AgentNetworkNav active="/agents/goals"/><AgentGoalDetail goalId={id}/></main></AuthenticatedShell>}

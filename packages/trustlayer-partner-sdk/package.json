@@ -1,0 +1,19 @@
+{
+  "name": "@trustlayer/partner-sdk",
+  "version": "0.1.0",
+  "description": "Typed TypeScript client for the TrustLayer Partner API",
+  "license": "UNLICENSED",
+  "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "default": "./src/index.ts"
+    }
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit --strict --target ES2022 --module ESNext --lib ES2022,DOM src/index.ts",
+    "test:contract": "node --experimental-strip-types src/contract.test.ts 2>/dev/null || npx --yes tsx src/contract.test.ts"
+  }
+}

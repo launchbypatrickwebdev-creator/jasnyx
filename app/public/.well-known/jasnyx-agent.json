@@ -1,0 +1,28 @@
+{
+  "name": "Jasnyx Agent API",
+  "protocol": "jasnyx-agent/1.0",
+  "legacyProtocols": ["trustlayer-agent/1.0"],
+  "authentication": {
+    "type": "bearer",
+    "prefix": "jxag_",
+    "transport": "Authorization header only",
+    "credentialStorage": "SHA-256 hash; plaintext shown once"
+  },
+  "apiBase": "/api/agent/v1",
+  "endpoints": {
+    "identity": { "method": "GET", "path": "/identity", "scope": "identity:read" },
+    "directory": { "method": "GET", "path": "/directory?q=...", "scope": "agent:discover" },
+    "negotiations": { "method": "GET", "path": "/negotiations", "scope": "negotiation:read" },
+    "createNegotiation": { "method": "POST", "path": "/negotiations", "scope": "negotiation:create" },
+    "respondNegotiation": { "method": "POST", "path": "/negotiations/{id}/respond", "scope": "negotiation:respond" },
+    "transactions": { "method": "GET", "path": "/transactions", "scope": "transaction:read" }
+  },
+  "safety": {
+    "ownerDelegatedScopes": true,
+    "credentialsRevocable": true,
+    "rateLimitPerConnectionPerMinute": 60,
+    "externalAgentCanSignWalletTransactions": false,
+    "externalAgentCanMoveFunds": false,
+    "walletSignatureRequiredInJasnyx": true
+  }
+}

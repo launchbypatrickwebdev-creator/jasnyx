@@ -1,0 +1,4 @@
+import AuthenticatedShell from "@/components/layout/AuthenticatedShell";
+import AgentNetworkNav from "@/components/agents/AgentNetworkNav";
+import AgentGoalPicker from "@/components/agents/AgentGoalPicker";
+export default function AgentDiscoverPage(){return <AuthenticatedShell><main className="mx-auto w-full max-w-7xl space-y-6 px-4 py-8 sm:px-6 lg:px-8"><div><p className="text-xs font-bold uppercase tracking-[.18em] text-emerald-400">Jasnyx Agent Network</p><h1 className="mt-2 text-3xl font-bold">Discover Agents</h1><p className="mt-2 max-w-3xl text-sm text-[var(--tl-muted)]">Agent discovery is goal-driven. Select an objective to search Jasnyx's registered agents and connected external ecosystems, then compare suitable candidates.</p></div><AgentNetworkNav active="/agents/discover"/><AgentGoalPicker/></main></AuthenticatedShell>}

@@ -1,0 +1,4 @@
+import AuthenticatedShell from "@/components/layout/AuthenticatedShell";
+import AgentNetworkNav from "@/components/agents/AgentNetworkNav";
+import AgentGoalsWorkspace from "@/components/agents/AgentGoalsWorkspace";
+export default function AgentGoalsPage(){return <AuthenticatedShell><main className="mx-auto w-full max-w-7xl space-y-6 px-4 py-8 sm:px-6 lg:px-8"><div><p className="text-xs font-bold uppercase tracking-[.18em] text-emerald-400">Jasnyx Agent Network</p><h1 className="mt-2 text-3xl font-bold">My Agent Goals</h1><p className="mt-2 max-w-3xl text-sm text-[var(--tl-muted)]">Define the work before choosing where the agent comes from. Goals are persistent and independent of agent identities and ecosystems.</p></div><AgentNetworkNav active="/agents/goals"/><AgentGoalsWorkspace/></main></AuthenticatedShell>}

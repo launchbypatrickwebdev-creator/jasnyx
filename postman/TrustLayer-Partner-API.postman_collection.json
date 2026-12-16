@@ -1,0 +1,272 @@
+{
+  "info": {
+    "name": "TrustLayer Partner API",
+    "description": "Use a TEST API key first. Never commit real credentials to this collection.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "https://YOUR_TRUSTLAYER_HOST/api/v1"
+    },
+    {
+      "key": "apiKey",
+      "value": "REPLACE_WITH_TEST_KEY"
+    },
+    {
+      "key": "idempotencyKey",
+      "value": "order-123-create-v1"
+    },
+    {
+      "key": "dealId",
+      "value": "REPLACE_WITH_DEAL_ID"
+    },
+    {
+      "key": "finalizeIdempotencyKey",
+      "value": "order-123-finalize-v1"
+    },
+    {
+      "key": "sessionIdempotencyKey",
+      "value": "order-123-session-v1"
+    },
+    {
+      "key": "externalUserId",
+      "value": "buyer_123"
+    },
+    {
+      "key": "trustlayerUserId",
+      "value": "REPLACE_WITH_TRUSTLAYER_USER_UUID"
+    },
+    {
+      "key": "idempotencyKeyAx",
+      "value": "ax-create-v1"
+    },
+    {
+      "key": "sessionIdempotencyKeyAxA",
+      "value": "ax-fund-a-v1"
+    },
+    {
+      "key": "sessionIdempotencyKeyAxB",
+      "value": "ax-fund-b-v1"
+    },
+    {
+      "key": "buyerExternalId",
+      "value": "buyer_123"
+    },
+    {
+      "key": "sellerExternalId",
+      "value": "seller_456"
+    }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{apiKey}}",
+        "type": "string"
+      }
+    ]
+  },
+  "item": [
+    {
+      "name": "Health",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/health"
+      }
+    },
+    {
+      "name": "OpenAPI",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/openapi",
+        "auth": {
+          "type": "noauth"
+        }
+      }
+    },
+    {
+      "name": "List deals",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/deals?limit=25"
+      }
+    },
+    {
+      "name": "Create crypto deal",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Idempotency-Key",
+            "value": "{{idempotencyKey}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"external_id\": \"order_123\",\n  \"title\": \"Design project\",\n  \"amount\": \"25.00\",\n  \"rail\": \"crypto\",\n  \"asset_code\": \"USDC\",\n  \"buyer\": { \"external_id\": \"buyer_123\" },\n  \"seller\": { \"external_id\": \"seller_456\" }\n}"
+        },
+        "url": "{{baseUrl}}/deals"
+      }
+    },
+    {
+      "name": "Create Ax deal (solana_ax + legs)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Idempotency-Key",
+            "value": "{{idempotencyKeyAx}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"external_id\": \"ax_order_847\",\n  \"title\": \"USDC for SOL\",\n  \"settlement_adapter\": \"solana_ax\",\n  \"rail\": \"crypto\",\n  \"chain\": \"solana\",\n  \"buyer\": {\n    \"external_id\": \"buyer_123\"\n  },\n  \"seller\": {\n    \"external_id\": \"seller_456\"\n  },\n  \"legs\": [\n    {\n      \"leg_index\": 0,\n      \"party_role\": \"buyer\",\n      \"asset_code\": \"USDC\",\n      \"amount\": \"100\"\n    },\n    {\n      \"leg_index\": 1,\n      \"party_role\": \"seller\",\n      \"asset_code\": \"SOL\",\n      \"amount\": \"0.75\"\n    }\n  ]\n}"
+        },
+        "url": "{{baseUrl}}/deals",
+        "description": "Atomic exchange: exactly two legs. Do not use dvp. amount/asset_code optional (server uses leg 0)."
+      }
+    },
+    {
+      "name": "Fund Ax leg A (buyer)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Idempotency-Key",
+            "value": "{{sessionIdempotencyKeyAxA}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"deal_id\": \"{{dealId}}\",\n  \"action\": \"fund\",\n  \"leg_index\": 0,\n  \"actor_external_id\": \"{{buyerExternalId}}\"\n}"
+        },
+        "url": "{{baseUrl}}/crypto/sessions",
+        "description": "Returns TrustLayer Web URL for buyer to fund leg 0. Partner does not sign Solana."
+      }
+    },
+    {
+      "name": "Fund Ax leg B (seller)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Idempotency-Key",
+            "value": "{{sessionIdempotencyKeyAxB}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"deal_id\": \"{{dealId}}\",\n  \"action\": \"fund\",\n  \"leg_index\": 1,\n  \"actor_external_id\": \"{{sellerExternalId}}\"\n}"
+        },
+        "url": "{{baseUrl}}/crypto/sessions"
+      }
+    },
+    {
+      "name": "Get deal by ID or external ID",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/deals/{{dealId}}"
+      }
+    },
+    {
+      "name": "List webhooks",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/webhooks"
+      }
+    },
+    {
+      "name": "Register webhook (secret shown once)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"url\": \"https://example.com/trustlayer/webhooks\",\n  \"description\": \"Order event receiver\"\n}"
+        },
+        "url": "{{baseUrl}}/webhooks"
+      }
+    },
+    {
+      "name": "Finalize agreement",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Idempotency-Key",
+            "value": "{{finalizeIdempotencyKey}}"
+          }
+        ],
+        "url": "{{baseUrl}}/deals/{{dealId}}/finalize"
+      }
+    },
+    {
+      "name": "Create crypto session",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Idempotency-Key",
+            "value": "{{sessionIdempotencyKey}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"deal_id\": \"{{dealId}}\",\n  \"action\": \"deposit\",\n  \"milestone_index\": 0,\n  \"actor_external_id\": \"{{externalUserId}}\"\n}"
+        },
+        "url": "{{baseUrl}}/crypto/sessions"
+      }
+    },
+    {
+      "name": "Link external user",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"external_user_id\": \"{{externalUserId}}\",\n  \"trustlayer_user_id\": \"{{trustlayerUserId}}\"\n}"
+        },
+        "url": "{{baseUrl}}/users/link"
+      }
+    },
+    {
+      "name": "Poll events",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/events?limit=25"
+      }
+    }
+  ]
+}

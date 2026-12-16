@@ -1,0 +1,4 @@
+import AuthenticatedShell from "@/components/layout/AuthenticatedShell";
+import AgentNetworkNav from "@/components/agents/AgentNetworkNav";
+import AgentTransactionsWorkspace from "@/components/agents/AgentTransactionsWorkspace";
+export default function AgentTransactionsPage(){return <AuthenticatedShell><main className="mx-auto w-full max-w-7xl space-y-6 px-4 py-8 sm:px-6 lg:px-8"><div><p className="text-xs font-bold uppercase tracking-[.18em] text-emerald-400">Jasnyx Agent Network</p><h1 className="mt-2 text-3xl font-bold">Agent Transactions</h1><p className="mt-2 max-w-3xl text-sm text-[var(--tl-muted)]">Track agent-originated transactions after commercial terms have been accepted and the normal Jasnyx transaction bridge has been used.</p></div><AgentNetworkNav active="/agents/transactions"/><AgentTransactionsWorkspace/></main></AuthenticatedShell>}
