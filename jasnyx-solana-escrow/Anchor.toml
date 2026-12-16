@@ -1,0 +1,19 @@
+skip_local_validator = true
+
+[toolchain]
+
+[features]
+resolution = true
+skip-lint = false
+
+[programs.localnet]
+trustlayer_escrow = "99bimYMBRnPkLjFS8CTVy2aUUyoWNC9rLXpaLqUWr7Lb"
+
+[provider]
+cluster = "devnet"
+wallet = "C:\\Users\\DvinciProjects\\solana-dev-wallet.json"
+
+[scripts]
+test = "cargo test"
+
+[hooks]
